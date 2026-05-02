@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Minecraft MOD導入ガイド</title>
+
+<style>
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:"Segoe UI",sans-serif;
+  background:#f3f3f3;
+  color:#222;
+}
+
+/* 上 */
+header{
+  text-align:center;
+  padding:40px 20px 20px;
+  position:relative;
+  background:white;
+  box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+/* ロゴ */
+.logo{
+  width:500px;
+  max-width:90%;
+}
+
+/* サブタイトル */
+.subtitle{
+  font-size:22px;
+  color:#555;
+  margin-top:10px;
+}
+
+/* モブ */
+.mob{
+  position:absolute;
+  width:140px;
+}
+
+.chicken{
+  left:30px;
+  top:90px;
+}
+
+.pig{
+  right:170px;
+  top:120px;
+}
+
+.creeper{
+  right:30px;
+  top:70px;
+}
+
+/* ボタン */
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  flex-wrap:wrap;
+  padding:35px 20px;
+}
+
+.buttons a{
+  text-decoration:none;
+  color:white;
+  font-size:24px;
+  font-weight:bold;
+  padding:18px 40px;
+  border-radius:18px;
+  transition:0.2s;
+  box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+.buttons a:hover{
+  transform:translateY(-3px);
+}
+
+.win10-btn{
+  background:#1d6cff;
+}
+
+.win11-btn{
+  background:#28b446;
+}
+
+/* セクション */
+.guide{
+  max-width:1200px;
+  margin:40px auto;
+  background:white;
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 8px 25px rgba(0,0,0,0.12);
+}
+
+/* タイトル部分 */
+.guide-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:25px 35px;
+}
+
+.win10-header{
+  background:#e8f1ff;
+}
+
+.win11-header{
+  background:#eefbea;
+}
+
+.guide-header h2{
+  margin:0;
+  font-size:42px;
+}
+
+.win10-header h2{
+  color:#1560e8;
+}
+
+.win11-header h2{
+  color:#22953b;
+}
+
+.guide-header img{
+  width:120px;
+}
+
+/* 中身 */
+.guide-content{
+  display:flex;
+  justify-content:space-between;
+  gap:40px;
+  padding:40px;
+  flex-wrap:wrap;
+}
+
+/* 手順 */
+.steps{
+  flex:1;
+  min-width:320px;
+}
+
+.steps ol{
+  padding-left:25px;
+}
+
+.steps li{
+  font-size:28px;
+  margin-bottom:28px;
+  line-height:1.5;
+}
+
+/* ダウンロード */
+.download-box{
+  width:420px;
+  background:#fafafa;
+  border:2px solid #e5e5e5;
+  border-radius:20px;
+  padding:25px;
+}
+
+.download-box h3{
+  margin-top:0;
+  font-size:34px;
+}
+
+.download-box a{
+  display:block;
+  text-decoration:none;
+  margin-top:20px;
+  font-size:24px;
+  color:#1d6cff;
+}
+
+.download-box a:hover{
+  text-decoration:underline;
+}
+
+/* 上に戻る */
+.top{
+  text-align:center;
+  padding:10px 0 30px;
+}
+
+.top a{
+  text-decoration:none;
+  font-size:22px;
+  color:#1d6cff;
+}
+
+/* 補足 */
+.note{
+  max-width:1200px;
+  margin:40px auto;
+  background:#fffdf4;
+  border-radius:25px;
+  padding:30px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.08);
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.note h3{
+  margin-top:0;
+  font-size:38px;
+}
+
+.note p{
+  font-size:24px;
+  line-height:1.7;
+}
+
+.note img{
+  width:120px;
+}
+
+/* スマホ */
+@media(max-width:900px){
+
+  .mob{
+    display:none;
+  }
+
+  .guide-content{
+    flex-direction:column;
+  }
+
+  .download-box{
+    width:auto;
+  }
+
+  .guide-header h2{
+    font-size:28px;
+  }
+
+  .steps li{
+    font-size:20px;
+  }
+
+  .download-box h3{
+    font-size:26px;
+  }
+
+  .download-box a{
+    font-size:18px;
+  }
+
+}
+
+</style>
+</head>
+<body>
+
+<header id="top">
+
+  <!-- モブ -->
+  <img class="mob chicken"
+  src="https://minecraft.wiki/images/Chicken_JE2_BE2.png">
+
+  <img class="mob pig"
+  src="https://minecraft.wiki/images/Pig_JE3_BE2.png">
+
+  <img class="mob creeper"
+  src="https://minecraft.wiki/images/Creeper_JE3_BE1.png">
+
+  <!-- ロゴ -->
+  <img class="logo"
+  src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/3/3a/Minecraft-Logo-PNG-Photo.png">
+  
+  <div class="subtitle">
+    Windows 10 / Windows 11 対応
+  </div>
+
+</header>
+
+<!-- ボタン -->
+<div class="buttons">
+
+  <a class="win10-btn" href="#windows10">
+    Windows 10 の導入方法へ
+  </a>
+
+  <a class="win11-btn" href="#windows11">
+    Windows 11 の導入方法へ
+  </a>
+
+</div>
+
+<!-- Windows10 -->
+<section id="windows10" class="guide">
+
+  <div class="guide-header win10-header">
+
+    <h2>🪟 Windows 10 でMODを導入する方法</h2>
+
+    <img src="https://minecraft.wiki/images/Steve_%28classic%29_JE6_BE2.png">
+
+  </div>
+
+  <div class="guide-content">
+
+    <div class="steps">
+
+      <ol>
+        <li>Javaをインストールする</li>
+        <li>Minecraft Java Editionをインストール</li>
+        <li>Forgeをダウンロードする</li>
+        <li>Forge Installerを起動する</li>
+        <li>.minecraft フォルダを開く</li>
+        <li>mods フォルダにMODを入れる</li>
+        <li>Minecraft LauncherでForgeを選択して起動！</li>
+      </ol>
+
+    </div>
+
+    <div class="download-box">
+
+      <h3>⬇ ダウンロードリンク</h3>
+
+      <a href="https://www.java.com/ja/download/" target="_blank">
+        Java公式ダウンロード
+      </a>
+
+      <a href="https://files.minecraftforge.net/" target="_blank">
+        Forge公式ダウンロード
+      </a>
+
+      <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank">
+        Minecraft MODダウンロードサイト（CurseForge）
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="top">
+    <a href="#top">↑ ページの先頭へ戻る</a>
+  </div>
+
+</section>
+
+<!-- Windows11 -->
+<section id="windows11" class="guide">
+
+  <div class="guide-header win11-header">
+
+    <h2>🪟 Windows 11 でMODを導入する方法</h2>
+
+    <img src="https://minecraft.wiki/images/Creeper_JE3_BE1.png">
+
+  </div>
+
+  <div class="guide-content">
+
+    <div class="steps">
+
+      <ol>
+        <li>Javaをインストールする</li>
+        <li>Minecraft Java Editionをインストール</li>
+        <li>Forgeをダウンロードする</li>
+        <li>Windowsキー + R を押す</li>
+        <li>%appdata% と入力</li>
+        <li>.minecraft → mods フォルダを開く</li>
+　　　　<p style="font-size:18px; color:#666; line-height:1.7;">
+  ※ .minecraftフォルダを一度クリックして右クリックをしてから、<br>
+  「クイックアクセスにピン留めする」をクリックすると、<br>
+  MODを入れるときにエクスプローラーの左側に表示されるので楽になります！
+        </p>
+        <li>MODを入れてゲームを起動！</li>
+      </ol>
+
+    </div>
+
+    <div class="download-box">
+
+      <h3>⬇ ダウンロードリンク</h3>
+
+      <a href="https://www.java.com/ja/download/" target="_blank">
+        Java公式ダウンロード
+      </a>
+
+      <a href="https://files.minecraftforge.net/" target="_blank">
+        Forge公式ダウンロード
+      </a>
+
+      <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank">
+        Minecraft MODダウンロードサイト（CurseForge）
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="top">
+    <a href="#top">↑ ページの先頭へ戻る</a>
+  </div>
+
+</section>
+
+<!-- WorldEdit紹介 -->
+<section class="guide">
+
+  <div class="guide-header win11-header">
+
+    <h2>⭐ おすすめMOD「WorldEdit」</h2>
+
+    <img src="https://minecraft.wiki/images/Grass_Block_JE7_BE6.png">
+
+  </div>
+
+  <div class="guide-content">
+
+    <div class="steps">
+
+      <h3 style="font-size:30px;">🌍 WorldEditとは？</h3>
+
+      <p style="font-size:22px; line-height:1.8;">
+        WorldEditは、建築や地形変更を超簡単にできる大人気MODです！<br>
+        巨大建築・整地・コピーなどを一瞬でできます。
+      </p>
+
+      <h3 style="font-size:30px;">✅ メリット</h3>
+
+      <ol>
+        <li>大量のブロックを一瞬で設置できる</li>
+        <li>建築時間を大幅に短縮できる</li>
+        <li>コピー＆ペーストができる</li>
+        <li>地形編集が超簡単</li>
+        <li>サーバー建築にも便利！</li>
+      </ol>
+
+      <h3 style="font-size:30px;">🛠 便利なコマンド</h3>
+
+      <ol>
+
+        <li>//wand → ツール入手</li>
+        <li>左クリック → スタート地点設定</li>
+        <li>右クリック → 最終地点設定</li>
+        <li>//set ブロックの名前 → 指定したブロックを設置</li>
+        <li>//copy → コピー</li>
+        <li>//paste → 貼り付け</li>
+      
+      </ol>
+
+    </div>
+
+    <div class="download-box">
+
+      <h3>⬇ ダウンロード</h3>
+
+      <a href="https://www.curseforge.com/minecraft/mc-mods/worldedit" target="_blank">
+        WorldEdit ダウンロード
+      </a>
+
+      <a href="https://worldedit.enginehub.org/en/latest/" target="_blank">
+        WorldEdit 公式サイト
+      </a>
+
+      <p style="margin-top:20px; font-size:18px; color:#666;">
+        ※自分の遊びたいバージョンに合わせてダウンロードしてください！
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 補足 -->
+<section class="note">
+
+  <div>
+
+    <h3>💡 補足</h3>
+
+    <p>
+      ・MODはバージョンによって動作しない場合があります。<br>
+      ・導入前にバックアップを取るのがおすすめです。
+    </p>
+
+  </div>
+
+  <img src="https://minecraft.wiki/images/Chest_JE2_BE2.png">
+
+</section>
+
+</body>
+</html>
